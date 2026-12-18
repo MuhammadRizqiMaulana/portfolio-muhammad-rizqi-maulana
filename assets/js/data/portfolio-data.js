@@ -8,11 +8,11 @@ window.PortfolioData = {
   profile: {
     shortName: "Rizqi Maulana",
     fullName: "Muhammad Rizqi Maulana",
-    role: "IT Support & Development • Web & Mobile Developer",
+    role: "IT Support & Development · Web & Mobile Developer",
     statusText: "IT Support & Development at Transcosmos Indonesia (TCID)",
     avatar: "assets/images/profile/avatar.jpeg",
     about:
-      "IT Support & Development professional at Transcosmos Indonesia (TCID) and Bachelor of Applied Engineering (Diploma IV) graduate in Software Engineering from Politeknik Negeri Indramayu. Experienced in full-stack web application development (PHP Laravel) as well as cross-platform mobile applications using Dart & Flutter. Communicative, adaptable in both team and independent environments, and passionate about delivering reliable technology solutions.",
+      "I work in IT Support & Development at Transcosmos Indonesia (TCID), handling an Omnichannel CRM platform integrated with Facebook, Instagram, Google Business, WhatsApp Business, and other channels. I hold a Bachelor of Applied Engineering (Diploma IV) in Software Engineering from Politeknik Negeri Indramayu, and also build web apps with PHP Laravel alongside mobile apps with Dart & Flutter. Adaptable working independently or in a team, I focus on keeping systems practical and dependable.",
     location: "Mampang Prapatan, South Jakarta",
     company: "Transcosmos Indonesia (TCID)",
     email: "akikimaul354@gmail.com",
@@ -30,10 +30,10 @@ window.PortfolioData = {
       company: "Transcosmos Indonesia (TCID)",
       location: "South Jakarta, Indonesia",
       description:
-        "Responsible for technical IT operational support as well as full-stack web application development and maintenance to support company operations.",
+        "Manage and support an Omnichannel CRM application that centralizes customer communications from multiple social media and messaging channels into one unified workflow.",
     },
     {
-      period: "October 2022 – January 2023",
+      period: "October 2022 - January 2023",
       role: "Mobile Developer (Freelance)",
       company: "Indramayu Health Office (Dinas Kesehatan Indramayu)",
       location: "Indramayu, West Java (Remote)",
@@ -97,7 +97,7 @@ window.PortfolioData = {
     },
     {
       category: "IT Support, Database & Tools",
-      items: ["IT Support & Operations", "MySQL", "Database Design", "Git", "Clean Architecture"],
+      items: ["IT Support & Operations", "MySQL & PostgreSQL", "Database Design", "Git", "Clean Architecture"],
     },
   ],
 

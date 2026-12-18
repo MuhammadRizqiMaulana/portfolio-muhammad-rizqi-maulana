@@ -66,7 +66,7 @@ window.PortfolioSections = (function () {
         )
         .join("");
 
-      const coreBadges = ["Laravel", "Flutter", "Dart", "MySQL", "IT Ops"]
+      const coreBadges = ["Laravel", "Dart & Flutter", "MySQL & PostgreSQL", "Troubleshooting & Support", "CRM Omnichannel", "WhatsApp Business", "Facebook & Instagram", "Google Business", "Channel Integration"]
         .map((tag) => `<span class="profile-mini-pill">${escapeHtml(tag)}</span>`)
         .join("");
 
