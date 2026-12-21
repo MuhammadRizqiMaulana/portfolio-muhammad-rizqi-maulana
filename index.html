@@ -5,15 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="CV and Portfolio of Muhammad Rizqi Maulana — IT Support & Development, Web Developer (PHP Laravel) & Mobile Developer (Dart Flutter)."
+    content="CV and Portfolio of Muhammad Rizqi Maulana — IT Support & Development, Omnichannel CRM, Web Developer (PHP Laravel) & Mobile Developer (Dart Flutter)."
   />
-  <title>Muhammad Rizqi Maulana — Web & Mobile Developer</title>
+  <title>Muhammad Rizqi Maulana — IT Support, CRM &amp; Developer</title>
 
-  <!-- Google Fonts -->
+  <!-- Prevent theme flash before CSS renders -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans only) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -24,6 +36,15 @@
   <link rel="stylesheet" href="assets/css/components.css" />
 </head>
 <body>
+  <!-- Fixed Ambient Light Layer for Realistic Frosted Glass Refraction -->
+  <div class="glass-backdrop" aria-hidden="true">
+    <span class="glass-orb glass-orb-1"></span>
+    <span class="glass-orb glass-orb-2"></span>
+    <span class="glass-orb glass-orb-3"></span>
+    <span class="glass-orb glass-orb-4"></span>
+    <span class="glass-grain"></span>
+  </div>
+
   <!-- Scroll Reading Progress Bar -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
@@ -38,7 +59,7 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="nav-links">
           <li><a href="#tentang" class="nav-link active">About</a></li>
-          <li><a href="#pengalaman" class="nav-link">Experience & Education</a></li>
+          <li><a href="#pengalaman" class="nav-link">Experience &amp; Education</a></li>
           <li><a href="#keahlian" class="nav-link">Skills</a></li>
           <li><a href="#portofolio" class="nav-link">Portfolio</a></li>
           <li><a href="#kontak" class="nav-link">Contact</a></li>
@@ -46,7 +67,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to Dark Mode">
           🌙
         </button>
         <button
@@ -54,6 +75,8 @@
           id="mobile-menu-btn"
           class="icon-btn mobile-menu-btn"
           aria-label="Open Menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
         >
           ☰
         </button>
@@ -64,8 +87,6 @@
   <main>
     <!-- HERO / ABOUT ME -->
     <section id="tentang" class="hero-section">
-      <div class="hero-ambient-blob hero-blob-1" aria-hidden="true"></div>
-      <div class="hero-ambient-blob hero-blob-2" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div id="hero-info"></div>
         <div id="hero-profile-card" class="hero-profile-wrapper"></div>
@@ -77,7 +98,7 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Curriculum Vitae</span>
-          <h2 class="section-title">Experience, Education & Certifications</h2>
+          <h2 class="section-title">Experience, Education &amp; Certifications</h2>
           <p class="section-subtitle">
             Professional track record, academic background in Software Engineering, and official competency certifications.
           </p>
@@ -85,15 +106,24 @@
 
         <div class="resume-grid">
           <div>
-            <h3 class="timeline-group-title">💼 Work Experience</h3>
+            <h3 class="timeline-group-title">
+              <span class="group-icon-chip" aria-hidden="true">💼</span>
+              <span>Work Experience</span>
+            </h3>
             <div id="experience-list" class="timeline-list"></div>
           </div>
 
           <div>
-            <h3 class="timeline-group-title">🎓 Education</h3>
+            <h3 class="timeline-group-title">
+              <span class="group-icon-chip" aria-hidden="true">🎓</span>
+              <span>Education</span>
+            </h3>
             <div id="education-list" class="timeline-list"></div>
 
-            <h3 class="timeline-group-title" style="margin-top: 2.25rem;">🏅 Competency Certifications</h3>
+            <h3 class="timeline-group-title" style="margin-top: 2.25rem;">
+              <span class="group-icon-chip" aria-hidden="true">🏅</span>
+              <span>Competency Certifications</span>
+            </h3>
             <div id="certificate-list" class="cert-stack"></div>
           </div>
         </div>
@@ -104,10 +134,10 @@
     <section id="keahlian" class="section reveal">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Tech Stack</span>
-          <h2 class="section-title">Skills & Technologies</h2>
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
           <p class="section-subtitle">
-            Core technologies I use to build structured, scalable, and efficient web and mobile applications.
+            Platforms and technologies I use across Omnichannel CRM operations, web systems, and mobile application development.
           </p>
         </div>
         <div id="skills-grid" class="skills-grid"></div>
@@ -118,7 +148,7 @@
     <section id="portofolio" class="section section-alt reveal">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Works & Projects</span>
+          <span class="section-eyebrow">Works &amp; Projects</span>
           <h2 class="section-title">Featured Portfolio</h2>
           <p class="section-subtitle">
             A collection of mobile applications (Flutter) and web-based information systems (PHP Laravel) that I have developed.

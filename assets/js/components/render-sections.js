@@ -1,10 +1,23 @@
 /**
  * ============================================================================
  * RENDER-SECTIONS.JS
- * Modern UI Renderer for Hero Bento Card, Resume Timeline, Skills & Contact CTA.
+ * Glassmorphic UI Renderer with original colorful emoji icons.
  * ============================================================================
  */
 window.PortfolioSections = (function () {
+  const ICONS = {
+    mail: "✉️",
+    location: "📍",
+    company: "🏢",
+    briefcase: "💼",
+    message: "💬",
+    globe: "🌐",
+    mobile: "📱",
+    database: "⚙️",
+    arrowRight: "→",
+    arrowUpRight: "↗",
+  };
+
   function escapeHtml(text) {
     const div = document.createElement("div");
     div.textContent = text;
@@ -22,16 +35,16 @@ window.PortfolioSections = (function () {
           <span>${escapeHtml(profile.statusText)}</span>
         </div>
         <h1 class="hero-title">Hello, I'm <span>${escapeHtml(profile.fullName)}</span></h1>
-        <p class="hero-role">&lt;${escapeHtml(profile.role)} /&gt;</p>
+        <p class="hero-role">${escapeHtml(profile.role)}</p>
         <p class="hero-description">${escapeHtml(profile.about)}</p>
         <div class="hero-actions">
           <a href="#portofolio" class="btn btn-primary">
             <span>Explore Portfolio</span>
-            <span>→</span>
+            ${ICONS.arrowRight}
           </a>
           <a href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             <span>LinkedIn Profile</span>
-            <span>↗</span>
+            ${ICONS.arrowUpRight}
           </a>
           <button type="button" id="print-cv-btn" class="btn btn-outline" style="display: none;">
             <span>Print / Save CV</span>
@@ -39,15 +52,15 @@ window.PortfolioSections = (function () {
         </div>
         <div class="hero-meta">
           <div class="hero-meta-item">
-            <span>✉️</span>
+            ${ICONS.mail}
             <strong>Email:</strong> <span>${escapeHtml(profile.email)}</span>
           </div>
           <div class="hero-meta-item">
-            <span>📍</span>
+            ${ICONS.location}
             <strong>Location:</strong> <span>${escapeHtml(profile.location)}</span>
           </div>
           <div class="hero-meta-item">
-            <span>🏢</span>
+            ${ICONS.company}
             <strong>Company:</strong> <span>${escapeHtml(profile.company)}</span>
           </div>
         </div>
@@ -66,7 +79,17 @@ window.PortfolioSections = (function () {
         )
         .join("");
 
-      const coreBadges = ["Laravel", "Dart & Flutter", "MySQL & PostgreSQL", "Troubleshooting & Support", "CRM Omnichannel", "WhatsApp Business", "Facebook & Instagram", "Google Business", "Channel Integration"]
+      const coreBadges = [
+        "CRM Omnichannel",
+        "WhatsApp Business",
+        "Facebook & Instagram",
+        "Google Business",
+        "Channel Integration",
+        "Laravel",
+        "Dart & Flutter",
+        "MySQL & PostgreSQL",
+        "Troubleshooting & Support",
+      ]
         .map((tag) => `<span class="profile-mini-pill">${escapeHtml(tag)}</span>`)
         .join("");
 
@@ -148,7 +171,7 @@ window.PortfolioSections = (function () {
     const skillsGrid = document.getElementById("skills-grid");
     if (!skillsGrid) return;
 
-    const categoryIcons = ["🌐", "📱", "⚙️"];
+    const categoryIcons = [ICONS.message, ICONS.globe, ICONS.mobile, ICONS.database];
 
     skillsGrid.innerHTML = skills
       .map(
@@ -185,25 +208,25 @@ window.PortfolioSections = (function () {
         label: "Email",
         value: profile.email,
         href: `mailto:${profile.email}`,
-        icon: "✉️",
+        icon: ICONS.mail,
       },
       {
         label: "LinkedIn",
         value: "Muhammad Rizqi Maulana",
         href: profile.linkedinUrl,
-        icon: "💼",
+        icon: ICONS.briefcase,
       },
       {
         label: "Current Company",
         value: profile.company,
         href: null,
-        icon: "🏢",
+        icon: ICONS.company,
       },
       {
         label: "Location",
         value: profile.location,
         href: null,
-        icon: "📍",
+        icon: ICONS.location,
       },
     ];
 
@@ -217,7 +240,7 @@ window.PortfolioSections = (function () {
               <div class="contact-value">${escapeHtml(item.value)}</div>
             </div>
           </div>
-          ${item.href ? `<span class="contact-arrow">↗</span>` : ""}
+          ${item.href ? `<span class="contact-arrow">${ICONS.arrowUpRight}</span>` : ""}
         `;
         return item.href
           ? `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" class="contact-card spotlight-card">${inner}</a>`
@@ -228,14 +251,14 @@ window.PortfolioSections = (function () {
     contactGrid.innerHTML = `
       <div class="contact-cta-banner spotlight-card" style="grid-column: 1 / -1;">
         <div>
-          <h3 class="contact-cta-title">Open to Professional Networking & Tech Discussions</h3>
+          <h3 class="contact-cta-title">Open to Professional Networking &amp; Tech Discussions</h3>
           <p class="contact-cta-desc">
-            Feel free to reach out on LinkedIn to connect, discuss web & mobile application architecture, or explore future collaboration opportunities.
+            Feel free to reach out on LinkedIn to connect, discuss Omnichannel CRM integrations, web &amp; mobile architecture, or explore future collaborations.
           </p>
         </div>
         <a href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <span>Connect on LinkedIn</span>
-          <span>↗</span>
+          ${ICONS.arrowUpRight}
         </a>
       </div>
       ${cardsHtml}

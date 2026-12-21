@@ -1,15 +1,15 @@
 /**
  * ============================================================================
  * PORTFOLIO-DATA.JS
- * Updated with latest LinkedIn profile details & personal contact privacy.
+ * Updated with Omnichannel CRM role, skills & latest LinkedIn profile details.
  * ============================================================================
  */
 window.PortfolioData = {
   profile: {
     shortName: "Rizqi Maulana",
     fullName: "Muhammad Rizqi Maulana",
-    role: "IT Support & Development · Web & Mobile Developer",
-    statusText: "IT Support & Development at Transcosmos Indonesia (TCID)",
+    role: "IT Support & Development · Omnichannel CRM · Web & Mobile Developer",
+    statusText: "IT Support & Omnichannel CRM at TCID",
     avatar: "assets/images/profile/avatar.jpeg",
     about:
       "I work in IT Support & Development at Transcosmos Indonesia (TCID), handling an Omnichannel CRM platform integrated with Facebook, Instagram, Google Business, WhatsApp Business, and other channels. I hold a Bachelor of Applied Engineering (Diploma IV) in Software Engineering from Politeknik Negeri Indramayu, and also build web apps with PHP Laravel alongside mobile apps with Dart & Flutter. Adaptable working independently or in a team, I focus on keeping systems practical and dependable.",
@@ -30,10 +30,10 @@ window.PortfolioData = {
       company: "Transcosmos Indonesia (TCID)",
       location: "South Jakarta, Indonesia",
       description:
-        "Manage and support an Omnichannel CRM application that centralizes customer communications from multiple social media and messaging channels into one unified workflow.",
+        "Manage and support an Omnichannel CRM application that centralizes customer communications across Facebook, Instagram, Google Business, WhatsApp Business, and other connected channels into one unified workflow. Handle daily operations, channel integrations, and technical troubleshooting to keep messaging reliable.",
     },
     {
-      period: "October 2022 - January 2023",
+      period: "October 2022 – January 2023",
       role: "Mobile Developer (Freelance)",
       company: "Indramayu Health Office (Dinas Kesehatan Indramayu)",
       location: "Indramayu, West Java (Remote)",
@@ -87,6 +87,17 @@ window.PortfolioData = {
   ],
 
   skills: [
+    {
+      category: "Omnichannel CRM & Integration",
+      items: [
+        "CRM Omnichannel",
+        "WhatsApp Business",
+        "Facebook & Instagram",
+        "Google Business",
+        "Channel Integration",
+        "Troubleshooting & Support",
+      ],
+    },
     {
       category: "Web & Full-Stack Development",
       items: ["Full-Stack Development", "PHP", "Laravel", "HTML5", "CSS3", "JavaScript", "REST API"],

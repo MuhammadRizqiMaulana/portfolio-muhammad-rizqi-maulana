@@ -1,13 +1,15 @@
 /**
  * ============================================================================
  * PORTFOLIO-FILTER.JS
- * Modern Framed Project Cards & Interactive Category Filter.
+ * Frosted Glass Project Cards & Interactive Category Filter.
  * ============================================================================
  */
 
 window.PortfolioGallery = (function () {
   let allProjects = [];
   let activeCategory = "All";
+
+  const ARROW_RIGHT = "→";
 
   function escapeHtml(text) {
     const div = document.createElement("div");
@@ -94,7 +96,7 @@ window.PortfolioGallery = (function () {
                 data-project-id="${escapeHtml(project.id)}"
               >
                 <span>Explore Case Study</span>
-                <span>→</span>
+                ${ARROW_RIGHT}
               </button>
             </div>
           </article>

@@ -1,55 +1,89 @@
 /* ==========================================================================
    VARIABLES.CSS
-   Modern Design Tokens (Colors, Glassmorphism, Gradients, Shadows & Dark/Light)
+   Original Gradient Palette (Blue, Indigo, Cyan, Emerald)
+   + Layered Frosted Glass Tokens (Light & Dark Mode)
    ========================================================================== */
 
 :root {
   /* Primary Brand Palette (Light Mode) */
   --color-primary: #2563eb;
+  --color-primary-text: #1d4ed8;       /* Higher contrast for small badge text */
   --color-primary-hover: #1d4ed8;
-  --color-primary-soft: rgba(37, 99, 235, 0.08);
+  --color-primary-soft: rgba(37, 99, 235, 0.09);
+  --color-primary-border: rgba(37, 99, 235, 0.24);
   --color-secondary: #06b6d4;
   --color-indigo: #4f46e5;
   --color-accent: #10b981;
+  --color-accent-text: #047857;        /* Crisp contrast on tinted emerald pill */
+  --color-accent-soft: rgba(16, 185, 129, 0.12);
+  --color-accent-border: rgba(16, 185, 129, 0.28);
+  --color-danger: #ef4444;
 
-  /* Gradients */
+  /* Gradients (Restored from original palette) */
   --gradient-brand: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #06b6d4 100%);
-  --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.88) 100%);
-  --gradient-glow: radial-gradient(560px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(37, 99, 235, 0.08), transparent 45%);
+  --gradient-btn: linear-gradient(135deg, #2563eb 0%, #4f46e5 56%, #0284c7 100%);
+  --gradient-glow: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.44),
+    rgba(37, 99, 235, 0.08) 38%,
+    rgba(6, 182, 212, 0.05) 56%,
+    transparent 72%
+  );
 
-  /* Background & Surface */
-  --bg-body: #f8fafc;
+  /* Background & Solid Fallbacks */
+  --bg-body: #f4f7fb;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #f1f5f9;
-  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-surface-alt: rgba(241, 245, 249, 0.46);
+  --bg-surface-solid-alt: #eef2f7;
 
   /* Typography Colors */
   --text-main: #0f172a;
   --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-muted: #52627a;
   --text-on-primary: #ffffff;
 
-  /* Borders & Layered Shadows */
-  --border-color: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(37, 99, 235, 0.28);
-  --grid-dot-color: rgba(15, 23, 42, 0.075);
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 24px 54px -12px rgba(15, 23, 42, 0.14);
-  --shadow-glow: 0 10px 30px -6px rgba(37, 99, 235, 0.35);
+  /* Frosted Glass Surface Tokens (Light Mode) */
+  --bg-glass-header: rgba(244, 247, 251, 0.70);
+  --bg-glass-nav-track: rgba(255, 255, 255, 0.50);
+  --bg-glass-card: rgba(255, 255, 255, 0.60);
+  --bg-glass-card-hover: rgba(255, 255, 255, 0.78);
+  --bg-glass-soft: rgba(255, 255, 255, 0.44);
+  --bg-glass-pill: rgba(255, 255, 255, 0.72);
+  --bg-glass-modal: rgba(250, 252, 255, 0.84);
+  --glass-blur: blur(22px) saturate(175%);
+  --glass-blur-sm: blur(14px) saturate(160%);
 
-  /* Font Families */
+  /* Glass Edges & Specular Highlights */
+  --border-color: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(37, 99, 235, 0.30);
+  --glass-rim-top: rgba(255, 255, 255, 0.92);
+  --glass-rim-bottom: rgba(15, 23, 42, 0.045);
+  --glass-outer-ring: rgba(255, 255, 255, 0.58);
+
+  /* Multi-Color Ambient Orbs Behind Glass */
+  --orb-blue: rgba(37, 99, 235, 0.24);
+  --orb-indigo: rgba(79, 70, 229, 0.18);
+  --orb-cyan: rgba(6, 182, 212, 0.22);
+  --orb-emerald: rgba(16, 185, 129, 0.13);
+  --grain-opacity: 0.025;
+
+  /* Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 8px 24px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 16px 38px -12px rgba(15, 23, 42, 0.11), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 28px 60px -16px rgba(15, 23, 42, 0.16), 0 8px 20px -8px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 10px 28px -6px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  /* Font Families (Unified Sans) */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  /* --font-mono: 'JetBrains Mono', monospace; */
   --font-mono: var(--font-sans);
 
   /* Layout & Radius */
   --container-max: 1160px;
   --header-height: 76px;
   --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
+  --radius-sm: 11px;
+  --radius-md: 18px;
   --radius-lg: 24px;
   --radius-full: 9999px;
 
@@ -58,34 +92,72 @@
   --transition-normal: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark Mode Tokens (Deep Obsidian + Luminous Accents) */
+/* Dark Mode Tokens (Deep Obsidian + Luminous Multi-Color Gradients) */
 [data-theme="dark"] {
   --color-primary: #3b82f6;
+  --color-primary-text: #7cb3ff;       /* Crisp contrast on dark glass pills */
   --color-primary-hover: #60a5fa;
   --color-primary-soft: rgba(59, 130, 246, 0.14);
+  --color-primary-border: rgba(56, 189, 248, 0.32);
   --color-secondary: #22d3ee;
   --color-indigo: #818cf8;
   --color-accent: #34d399;
+  --color-accent-text: #34d399;
+  --color-accent-soft: rgba(52, 211, 153, 0.14);
+  --color-accent-border: rgba(52, 211, 153, 0.30);
+  --color-danger: #ef4444;
 
+  /* Gradients (Restored luminous dark-mode brand gradient) */
   --gradient-brand: linear-gradient(135deg, #3b82f6 0%, #818cf8 52%, #22d3ee 100%);
-  --gradient-surface: linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(11, 17, 32, 0.94) 100%);
-  --gradient-glow: radial-gradient(560px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.13), transparent 45%);
+  --gradient-btn: linear-gradient(135deg, #2563eb 0%, #4f46e5 56%, #0891b2 100%);
+  --gradient-glow: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(56, 189, 248, 0.13),
+    rgba(129, 140, 248, 0.08) 40%,
+    transparent 70%
+  );
 
+  /* Deep Obsidian Base */
   --bg-body: #060913;
   --bg-surface: #0d1324;
-  --bg-surface-alt: #11192e;
-  --bg-glass: rgba(10, 15, 29, 0.8);
+  --bg-surface-alt: rgba(17, 25, 46, 0.38);
+  --bg-surface-solid-alt: #11192e;
 
+  /* Typography Colors */
   --text-main: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
+  --text-on-primary: #ffffff;
 
-  --border-color: rgba(148, 163, 184, 0.12);
-  --border-strong: rgba(56, 189, 248, 0.36);
-  --grid-dot-color: rgba(148, 163, 184, 0.11);
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-sm: 0 4px 16px -2px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 14px 36px -6px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 28px 60px -12px rgba(0, 0, 0, 0.75);
-  --shadow-glow: 0 12px 34px -6px rgba(59, 130, 246, 0.42);
+  /* Frosted Glass Surface Tokens (Dark Mode) */
+  --bg-glass-header: rgba(6, 9, 19, 0.68);
+  --bg-glass-nav-track: rgba(17, 25, 46, 0.56);
+  --bg-glass-card: rgba(13, 19, 36, 0.58);
+  --bg-glass-card-hover: rgba(20, 29, 52, 0.72);
+  --bg-glass-soft: rgba(248, 250, 252, 0.04);
+  --bg-glass-pill: rgba(248, 250, 252, 0.08);
+  --bg-glass-modal: rgba(11, 17, 32, 0.86);
+  --glass-blur: blur(24px) saturate(165%);
+  --glass-blur-sm: blur(14px) saturate(150%);
+
+  /* Glass Edges & Specular Highlights */
+  --border-color: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.38);
+  --glass-rim-top: rgba(255, 255, 255, 0.15);
+  --glass-rim-bottom: rgba(0, 0, 0, 0.36);
+  --glass-outer-ring: rgba(148, 163, 184, 0.06);
+
+  /* Luminous Multi-Color Ambient Orbs Behind Glass */
+  --orb-blue: rgba(59, 130, 246, 0.28);
+  --orb-indigo: rgba(129, 140, 248, 0.22);
+  --orb-cyan: rgba(34, 211, 238, 0.19);
+  --orb-emerald: rgba(52, 211, 153, 0.11);
+  --grain-opacity: 0.032;
+
+  /* Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 10px 26px -8px rgba(0, 0, 0, 0.50), 0 2px 8px -2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 18px 42px -12px rgba(0, 0, 0, 0.62), 0 4px 14px -4px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.76), 0 10px 22px -8px rgba(0, 0, 0, 0.44);
+  --shadow-glow: 0 12px 32px -6px rgba(59, 130, 246, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }

@@ -1,6 +1,6 @@
 /* ==========================================================================
    BASE.CSS
-   Modern Reset, Ambient Mesh Backdrop, Scroll Progress, Animations & Print CSS
+   Reset, Multi-Color Ambient Glass Backdrop, Scroll Progress, Buttons & Print CSS
    ========================================================================== */
 
 *,
@@ -9,6 +9,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -24,20 +28,74 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
-/* Subtle Developer Dot Matrix Background */
-body::before {
-  content: '';
+/* Fixed Multi-Color Ambient Depth Layer (refracted through frosted glass cards) */
+.glass-backdrop {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 45%, transparent 100%);
+  overflow: hidden;
   pointer-events: none;
+}
+
+.glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  will-change: transform;
+}
+
+.glass-orb-1 {
+  width: 52vw;
+  max-width: 680px;
+  height: 52vw;
+  max-height: 680px;
+  top: -180px;
+  left: -120px;
+  background: radial-gradient(circle, var(--orb-blue) 0%, transparent 68%);
+}
+
+.glass-orb-2 {
+  width: 48vw;
+  max-width: 620px;
+  height: 48vw;
+  max-height: 620px;
+  top: 20vh;
+  right: -140px;
+  background: radial-gradient(circle, var(--orb-cyan) 0%, transparent 70%);
+}
+
+.glass-orb-3 {
+  width: 46vw;
+  max-width: 580px;
+  height: 46vw;
+  max-height: 580px;
+  bottom: 10vh;
+  left: 4vw;
+  background: radial-gradient(circle, var(--orb-indigo) 0%, transparent 72%);
+}
+
+.glass-orb-4 {
+  width: 42vw;
+  max-width: 520px;
+  height: 42vw;
+  max-height: 520px;
+  bottom: -150px;
+  right: 8vw;
+  background: radial-gradient(circle, var(--orb-emerald) 0%, transparent 72%);
+}
+
+/* Subtle Frosted Micro-Grain Texture */
+.glass-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 img {
@@ -59,6 +117,13 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+}
+
+.ui-icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  display: block;
 }
 
 /* Top Scroll Reading Progress Bar */
@@ -95,40 +160,44 @@ button {
 
 .section-header {
   max-width: 680px;
-  margin-bottom: 3.25rem;
+  margin-bottom: 3.1rem;
 }
 
 .section-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-primary);
+  letter-spacing: 0.08em;
+  color: var(--color-primary-text);
   background: var(--color-primary-soft);
-  border: 1px solid var(--border-strong);
-  padding: 0.35rem 0.9rem;
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--color-primary-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top);
+  padding: 0.36rem 0.92rem;
   border-radius: var(--radius-full);
   margin-bottom: 0.95rem;
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.38rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
   margin-bottom: 0.75rem;
+  color: var(--text-main);
 }
 
 .section-subtitle {
   color: var(--text-secondary);
-  font-size: 1.04rem;
+  font-size: 1.02rem;
 }
 
-/* Modern Buttons */
+/* Gradient & Frosted Glass Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -139,13 +208,16 @@ button {
   font-weight: 600;
   font-size: 0.94rem;
   letter-spacing: -0.01em;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast), box-shadow var(--transition-fast),
+    color var(--transition-fast), filter var(--transition-fast);
   position: relative;
 }
 
 .btn-primary {
-  background: var(--gradient-brand);
+  background: var(--gradient-btn);
   color: var(--text-on-primary);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: var(--shadow-glow);
 }
 
@@ -155,20 +227,23 @@ button {
 }
 
 .btn-outline {
-  background-color: var(--bg-surface);
+  background: var(--bg-glass-card);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
   color: var(--text-main);
   border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-xs);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top), var(--shadow-xs);
 }
 
 .btn-outline:hover {
+  background: var(--color-primary-soft);
   border-color: var(--border-strong);
-  background-color: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top), var(--shadow-sm);
 }
 
-/* Spotlight Hover Card Utility */
+/* Interactive Gradient Glass Sheen Following Cursor */
 .spotlight-card {
   position: relative;
   overflow: hidden;
@@ -182,6 +257,7 @@ button {
   opacity: 0;
   transition: opacity var(--transition-normal);
   pointer-events: none;
+  border-radius: inherit;
 }
 
 .spotlight-card:hover::after {
@@ -191,7 +267,7 @@ button {
 /* Scroll Reveal Animation */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -200,15 +276,49 @@ button {
   transform: translateY(0);
 }
 
+/* Browser fallback without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --bg-glass-header: rgba(244, 247, 251, 0.96);
+    --bg-glass-card: rgba(255, 255, 255, 0.96);
+    --bg-glass-card-hover: #ffffff;
+    --bg-glass-modal: #ffffff;
+  }
+
+  [data-theme="dark"] {
+    --bg-glass-header: rgba(6, 9, 19, 0.96);
+    --bg-glass-card: rgba(13, 19, 36, 0.96);
+    --bg-glass-card-hover: #141d34;
+    --bg-glass-modal: #0d1324;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .status-dot::after {
+    animation: none;
+  }
+}
+
 /* Print / Save as CV PDF Styles */
 @media print {
+  .glass-backdrop,
   .scroll-progress,
   .site-header,
   .hero-actions,
-  .hero-ambient-blob,
   .portfolio-filters,
   .project-card-action,
-  .theme-toggle,
+  #theme-toggle,
   .mobile-menu-btn,
   .site-footer {
     display: none !important;
@@ -217,10 +327,6 @@ button {
   body {
     background: #ffffff !important;
     color: #000000 !important;
-  }
-
-  body::before {
-    display: none !important;
   }
 
   .section {

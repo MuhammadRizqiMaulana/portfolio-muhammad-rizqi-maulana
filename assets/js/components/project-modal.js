@@ -102,7 +102,7 @@ window.ProjectModal = (function () {
         ${navButtonsHtml}
         <img id="modal-active-img" src="${escapeHtml(firstImage.src)}" alt="${escapeHtml(firstImage.caption)}" />
       </div>
-      <p id="modal-img-caption" style="font-size:0.84rem;color:var(--text-muted);text-align:center;margin-bottom:1rem;">
+      <p id="modal-img-caption" style="font-size:0.84rem;color:var(--text-muted);text-align:center;margin-bottom:1rem;font-variant-numeric:tabular-nums;">
         ${escapeHtml(firstImage.caption)}${captionCounter}
       </p>
       ${thumbsHtml}

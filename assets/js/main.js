@@ -2,13 +2,20 @@
  * ============================================================================
  * MAIN.JS
  * Entry point: initializes sections, Dark/Light mode, scroll progress bar,
- * interactive cursor spotlight glow, mobile menu, scrollspy & CV print.
+ * subtle glass sheen cursor spotlight, mobile menu, scrollspy & CV print.
  * ============================================================================
  */
 
 document.addEventListener("DOMContentLoaded", () => {
   const data = window.PortfolioData;
   if (!data) return;
+
+  const THEME_ICONS = {
+    sun: "☀️",
+    moon: "🌙",
+    menu: "☰",
+    close: "×",
+  };
 
   // 1. Render all page sections
   if (window.PortfolioSections) {
@@ -21,12 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 2. Theme Toggle (Light / Dark Mode)
   const themeToggleBtn = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("portfolio-theme");
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("portfolio-theme");
+  } catch (e) {}
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     if (themeToggleBtn) {
-      themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      themeToggleBtn.innerHTML = theme === "dark" ? THEME_ICONS.sun : THEME_ICONS.moon;
       themeToggleBtn.setAttribute(
         "aria-label",
         theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
@@ -34,13 +44,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  applyTheme(savedTheme || "light");
+  applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light");
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
       const next = current === "dark" ? "light" : "dark";
-      localStorage.setItem("portfolio-theme", next);
+      try {
+        localStorage.setItem("portfolio-theme", next);
+      } catch (e) {}
       applyTheme(next);
     });
   }
@@ -49,17 +61,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const navLinks = document.getElementById("nav-links");
 
+  function setMenuOpen(isOpen) {
+    if (!mobileMenuBtn || !navLinks) return;
+    navLinks.classList.toggle("open", isOpen);
+    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    mobileMenuBtn.setAttribute("aria-label", isOpen ? "Close Menu" : "Open Menu");
+    mobileMenuBtn.innerHTML = isOpen ? THEME_ICONS.close : THEME_ICONS.menu;
+  }
+
   if (mobileMenuBtn && navLinks) {
     mobileMenuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
+      setMenuOpen(!navLinks.classList.contains("open"));
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => navLinks.classList.remove("open"));
+      link.addEventListener("click", () => setMenuOpen(false));
     });
   }
 
-  // 4. Print / Save CV as PDF Button
+  // 4. Print / Save CV as PDF Button (kept hidden in DOM & CSS)
   const printBtn = document.getElementById("print-cv-btn");
   if (printBtn) {
     printBtn.addEventListener("click", () => window.print());
@@ -67,17 +87,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 5. Scroll Reveal Animations
   const revealEls = document.querySelectorAll(".reveal");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-  revealEls.forEach((el) => observer.observe(el));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
 
   // 6. Scroll Progress Bar, Header Elevation & Active Nav Scrollspy
   const progressBar = document.getElementById("scroll-progress");
@@ -118,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
-  // 7. Interactive Cursor Spotlight Glow on Modern Cards
+  // 7. Interactive Glass Sheen Following Cursor
   document.addEventListener("mousemove", (e) => {
     const card = e.target.closest(".spotlight-card");
     if (!card) return;
